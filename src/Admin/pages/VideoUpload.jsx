@@ -1,9 +1,7 @@
-
-
 // import { useState, useEffect } from "react";
 // import axios from "axios";
 
-// const BASE_URL = "http://localhost:8000/api";
+// const BASE_URL = "https://bitzo-server-2.onrender.com/api";
 
 // export default function VideoUpload() {
 //   const [view, setView] = useState("list"); // list | upload | player | update
@@ -264,12 +262,10 @@
 //   );
 // }
 
-
-
 // import { useState, useEffect } from "react";
 // import axios from "axios";
 
-// const BASE_URL = "http://localhost:8000/api";
+// const BASE_URL = "https://bitzo-server-2.onrender.com/api";
 
 // export default function VideoUpload() {
 //   const [view, setView] = useState("list"); // list | upload | player | update
@@ -382,7 +378,7 @@
 
 //         <div className="flex-1 flex flex-col items-center">
 //           <video
-//             src={`http://localhost:8000/${videoSrc}`}
+//             src={`https://bitzo-server-2.onrender.com/${videoSrc}`}
 //             controls
 //             autoPlay
 //             playsInline
@@ -630,120 +626,123 @@
 //   );
 // }
 
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import axios from "axios"
-import { Loader2, Plus, ArrowLeft, Edit, Trash2, Play } from "lucide-react"
+import { useState, useEffect } from "react";
+import axios from "axios";
+import { Loader2, Plus, ArrowLeft, Edit, Trash2, Play } from "lucide-react";
 
-const BASE_URL = "http://localhost:8000/api"
+const BASE_URL = "https://bitzo-server-2.onrender.com/api";
 
 export default function VideoManagement() {
-  const [view, setView] = useState("list") // list | upload | player | update
-  const [selectedVideo, setSelectedVideo] = useState(null)
-  const [videos, setVideos] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
+  const [view, setView] = useState("list"); // list | upload | player | update
+  const [selectedVideo, setSelectedVideo] = useState(null);
+  const [videos, setVideos] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   const [formData, setFormData] = useState({
     title: "",
     description: "",
     type: "",
     duration: "",
-  })
-  const [videoFile, setVideoFile] = useState(null)
-  const [submitting, setSubmitting] = useState(false)
-  const [message, setMessage] = useState("")
+  });
+  const [videoFile, setVideoFile] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [message, setMessage] = useState("");
 
   useEffect(() => {
-    fetchVideos()
-  }, [])
+    fetchVideos();
+  }, []);
 
   const fetchVideos = async () => {
     try {
-      setLoading(true)
-      setError(null)
-      const res = await axios.get(`${BASE_URL}/adminvideo`)
-      setVideos(res.data?.videos || [])
+      setLoading(true);
+      setError(null);
+      const res = await axios.get(`${BASE_URL}/adminvideo`);
+      setVideos(res.data?.videos || []);
     } catch (err) {
-      console.error("Failed to fetch videos:", err)
-      setError("Failed to load videos. Please try again.")
+      console.error("Failed to fetch videos:", err);
+      setError("Failed to load videos. Please try again.");
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   const handleSubmit = async (e) => {
-    e.preventDefault()
+    e.preventDefault();
 
     if (view === "upload" && !videoFile) {
-      setMessage("Please select a video file")
-      return
+      setMessage("Please select a video file");
+      return;
     }
 
     if (!formData.title.trim()) {
-      setMessage("Title is required")
-      return
+      setMessage("Title is required");
+      return;
     }
 
-    const data = new FormData()
-    data.append("title", formData.title.trim())
-    if (formData.description) data.append("description", formData.description.trim())
-    if (formData.type) data.append("type", formData.type)
-    if (formData.duration) data.append("duration", formData.duration)
-    if (videoFile) data.append("video", videoFile)
+    const data = new FormData();
+    data.append("title", formData.title.trim());
+    if (formData.description)
+      data.append("description", formData.description.trim());
+    if (formData.type) data.append("type", formData.type);
+    if (formData.duration) data.append("duration", formData.duration);
+    if (videoFile) data.append("video", videoFile);
 
     try {
-      setSubmitting(true)
-      setMessage("")
+      setSubmitting(true);
+      setMessage("");
 
-      let res
+      let res;
       if (view === "upload") {
-        res = await axios.post(`${BASE_URL}/adminvideo/upload`, data)
-        setMessage("Video uploaded successfully!")
+        res = await axios.post(`${BASE_URL}/adminvideo/upload`, data);
+        setMessage("Video uploaded successfully!");
       } else if (view === "update" && selectedVideo) {
         res = await axios.put(
           `${BASE_URL}/adminvideo/update/${selectedVideo._id}`,
-          data
-        )
-        setMessage("Video updated successfully!")
+          data,
+        );
+        setMessage("Video updated successfully!");
       }
 
-      fetchVideos()
-      resetForm()
-      setView("list")
+      fetchVideos();
+      resetForm();
+      setView("list");
     } catch (err) {
-      console.error(err)
-      setMessage(err.response?.data?.message || "Operation failed. Please try again.")
+      console.error(err);
+      setMessage(
+        err.response?.data?.message || "Operation failed. Please try again.",
+      );
     } finally {
-      setSubmitting(false)
+      setSubmitting(false);
     }
-  }
+  };
 
   const resetForm = () => {
-    setFormData({ title: "", description: "", type: "", duration: "" })
-    setVideoFile(null)
-    setSelectedVideo(null)
-    setMessage("")
-  }
+    setFormData({ title: "", description: "", type: "", duration: "" });
+    setVideoFile(null);
+    setSelectedVideo(null);
+    setMessage("");
+  };
 
   const handleDelete = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this video?")) return
+    if (!window.confirm("Are you sure you want to delete this video?")) return;
 
     try {
-      await axios.delete(`${BASE_URL}/adminvideo/${id}`)
-      fetchVideos()
-      if (view === "player") setView("list")
+      await axios.delete(`${BASE_URL}/adminvideo/${id}`);
+      fetchVideos();
+      if (view === "player") setView("list");
     } catch (err) {
-      setMessage("Failed to delete video")
+      setMessage("Failed to delete video");
     }
-  }
+  };
 
   // ================= VIDEO PLAYER VIEW =================
   if (view === "player" && selectedVideo) {
     const videoSrc = selectedVideo.videoUrl?.startsWith("http")
       ? selectedVideo.videoUrl
-      : `${BASE_URL.replace("/api", "")}/${selectedVideo.videoUrl}`
+      : `${BASE_URL.replace("/api", "")}/${selectedVideo.videoUrl}`;
 
     return (
       <div className="min-h-screen bg-gray-950 text-gray-100 p-4 md:p-8">
@@ -763,12 +762,16 @@ export default function VideoManagement() {
               autoPlay
               playsInline
               className="w-full aspect-video"
-              onError={() => setMessage("Cannot load video – check file or server")}
+              onError={() =>
+                setMessage("Cannot load video – check file or server")
+              }
             />
           </div>
 
           <div className="mt-6">
-            <h2 className="text-2xl md:text-3xl font-bold">{selectedVideo.title}</h2>
+            <h2 className="text-2xl md:text-3xl font-bold">
+              {selectedVideo.title}
+            </h2>
             <p className="text-gray-400 mt-2">
               {selectedVideo.description || "No description provided"}
             </p>
@@ -776,7 +779,9 @@ export default function VideoManagement() {
             <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 text-sm">
               <div>
                 <div className="text-gray-500">Category</div>
-                <div className="font-medium">{selectedVideo.category?.name || "—"}</div>
+                <div className="font-medium">
+                  {selectedVideo.category?.name || "—"}
+                </div>
               </div>
               <div>
                 <div className="text-gray-500">Type</div>
@@ -785,7 +790,9 @@ export default function VideoManagement() {
               <div>
                 <div className="text-gray-500">Duration</div>
                 <div className="font-medium">
-                  {selectedVideo.duration ? `${selectedVideo.duration} sec` : "—"}
+                  {selectedVideo.duration
+                    ? `${selectedVideo.duration} sec`
+                    : "—"}
                 </div>
               </div>
               <div>
@@ -808,8 +815,8 @@ export default function VideoManagement() {
                     description: selectedVideo.description || "",
                     type: selectedVideo.type || "",
                     duration: selectedVideo.duration || "",
-                  })
-                  setView("update")
+                  });
+                  setView("update");
                 }}
                 className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 px-6 py-3 rounded-lg transition"
               >
@@ -828,12 +835,12 @@ export default function VideoManagement() {
           </div>
         </div>
       </div>
-    )
+    );
   }
 
   // ================= FORM (UPLOAD / UPDATE) =================
   if (view === "upload" || view === "update") {
-    const isUpdate = view === "update"
+    const isUpdate = view === "update";
 
     return (
       <div className="min-h-screen bg-gray-50 flex items-start justify-center py-10 px-4">
@@ -852,7 +859,9 @@ export default function VideoManagement() {
                 placeholder="Enter video title"
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 value={formData.title}
-                onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, title: e.target.value })
+                }
               />
             </div>
 
@@ -865,7 +874,9 @@ export default function VideoManagement() {
                 placeholder="Enter description (optional)"
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 value={formData.description}
-                onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, description: e.target.value })
+                }
               />
             </div>
 
@@ -877,7 +888,9 @@ export default function VideoManagement() {
                 required
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 value={formData.type}
-                onChange={(e) => setFormData({ ...formData, type: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, type: e.target.value })
+                }
               >
                 <option value="">Select type</option>
                 <option value="short">Short</option>
@@ -894,7 +907,9 @@ export default function VideoManagement() {
                 placeholder="e.g. 120"
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 value={formData.duration}
-                onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, duration: e.target.value })
+                }
               />
             </div>
 
@@ -913,7 +928,9 @@ export default function VideoManagement() {
             {message && (
               <p
                 className={`text-center font-medium ${
-                  message.includes("success") ? "text-green-600" : "text-red-600"
+                  message.includes("success")
+                    ? "text-green-600"
+                    : "text-red-600"
                 }`}
               >
                 {message}
@@ -935,15 +952,15 @@ export default function VideoManagement() {
                     ? "Updating..."
                     : "Uploading..."
                   : isUpdate
-                  ? "Update Video"
-                  : "Upload Video"}
+                    ? "Update Video"
+                    : "Upload Video"}
               </button>
 
               <button
                 type="button"
                 onClick={() => {
-                  resetForm()
-                  setView("list")
+                  resetForm();
+                  setView("list");
                 }}
                 className="flex-1 py-3 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded-lg font-medium transition"
               >
@@ -953,7 +970,7 @@ export default function VideoManagement() {
           </form>
         </div>
       </div>
-    )
+    );
   }
 
   // ================= LIST VIEW =================
@@ -993,8 +1010,8 @@ export default function VideoManagement() {
               <div
                 key={video._id}
                 onClick={() => {
-                  setSelectedVideo(video)
-                  setView("player")
+                  setSelectedVideo(video);
+                  setView("player");
                 }}
                 className="bg-white rounded-xl shadow hover:shadow-xl transition-all duration-300 overflow-hidden cursor-pointer group"
               >
@@ -1040,5 +1057,5 @@ export default function VideoManagement() {
         )}
       </div>
     </div>
-  )
+  );
 }

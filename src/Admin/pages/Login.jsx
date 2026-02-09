@@ -18,7 +18,7 @@
 // //     setIsLoading(true);
 
 // //     try {
-// //       const response = await fetch('http://localhost:8000/api/admin/login', {
+// //       const response = await fetch('https://bitzo-server-2.onrender.com/api/admin/login', {
 // //         method: 'POST',
 // //         headers: {
 // //           'Content-Type': 'application/json',
@@ -148,7 +148,6 @@
 
 // // src/pages/Login.jsx
 
-
 // import { useState } from 'react';
 // import { useNavigate } from 'react-router-dom';
 // import { Lock, Mail, Eye, EyeOff } from 'lucide-react';
@@ -169,7 +168,7 @@
 //     setIsLoading(true);
 
 //     try {
-//       const response = await axios.post('http://localhost:8000/api/admin/login', {
+//       const response = await axios.post('https://bitzo-server-2.onrender.com/api/admin/login', {
 //         email,
 //         password,
 //       });
@@ -293,11 +292,11 @@
 //                 type="submit"
 //                 disabled={isLoading}
 //                 className={`
-//                   w-full py-3 px-4 
-//                   bg-indigo-600 hover:bg-indigo-700 
-//                   text-white font-medium rounded-lg 
-//                   focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 
-//                   transition 
+//                   w-full py-3 px-4
+//                   bg-indigo-600 hover:bg-indigo-700
+//                   text-white font-medium rounded-lg
+//                   focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2
+//                   transition
 //                   disabled:opacity-60 disabled:cursor-not-allowed
 //                   flex items-center justify-center gap-2
 //                 `}
@@ -358,9 +357,9 @@ export default function Login() {
 
     try {
       const res = await axios.post(
-        "http://localhost:8000/api/admin/login",
+        "https://bitzo-server-2.onrender.com/api/admin/login",
         { email, password },
-        { headers: { "Content-Type": "application/json" } }
+        { headers: { "Content-Type": "application/json" } },
       );
 
       if (!res.data.success) {
@@ -386,7 +385,6 @@ export default function Login() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 to-purple-100 px-4">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-xl overflow-hidden">
-        
         {/* Header */}
         <div className="bg-indigo-600 text-white text-center py-8">
           <h1 className="text-3xl font-bold">AdminX</h1>
@@ -402,7 +400,6 @@ export default function Login() {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-6">
-            
             {/* Email */}
             <div>
               <label className="block text-sm font-medium mb-1">Email</label>

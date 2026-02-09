@@ -123,16 +123,15 @@
 
 // export default AllUsers;
 
-
-import { useState, useEffect } from 'react';
-import axios from 'axios';
+import { useState, useEffect } from "react";
+import axios from "axios";
 
 const AllUsers = () => {
-  const [users, setUsers] = useState([]);           // ← always start with empty array
+  const [users, setUsers] = useState([]); // ← always start with empty array
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const API_URL = 'http://localhost:8000/api/admin/alluser'; // update if needed
+  const API_URL = "https://bitzo-server-2.onrender.com/api/admin/alluser"; // update if needed
 
   useEffect(() => {
     const fetchUsers = async () => {
@@ -157,9 +156,9 @@ const AllUsers = () => {
           setUsers(data.users);
         }
         // Case 3: data is object but has user list in another key
-        else if (data && typeof data === 'object') {
+        else if (data && typeof data === "object") {
           // Try common key names
-          const possibleKeys = ['users', 'data', 'result', 'allUsers', 'list'];
+          const possibleKeys = ["users", "data", "result", "allUsers", "list"];
           for (const key of possibleKeys) {
             if (Array.isArray(data[key])) {
               setUsers(data[key]);
@@ -170,15 +169,14 @@ const AllUsers = () => {
         // Fallback: empty array
         else {
           setUsers([]);
-          console.warn('API did not return an array:', data);
+          console.warn("API did not return an array:", data);
         }
         // ────────────────────────────────────────────────
-
       } catch (err) {
-        console.error('Fetch error:', err);
+        console.error("Fetch error:", err);
         setError(
           err.response?.data?.message ||
-          'Could not load users. Is server running?'
+            "Could not load users. Is server running?",
         );
       } finally {
         setLoading(false);
@@ -215,9 +213,7 @@ const AllUsers = () => {
       </h1>
 
       {users.length === 0 ? (
-        <div className="text-center text-gray-500 py-10">
-          No users found
-        </div>
+        <div className="text-center text-gray-500 py-10">No users found</div>
       ) : (
         <div className="overflow-x-auto bg-white shadow-lg rounded-lg border border-gray-200">
           <table className="min-w-full divide-y divide-gray-200">
@@ -248,7 +244,7 @@ const AllUsers = () => {
                 <tr key={user._id} className="hover:bg-gray-50">
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="text-sm font-medium text-gray-900">
-                      {user.name || '—'}
+                      {user.name || "—"}
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
@@ -257,26 +253,26 @@ const AllUsers = () => {
                   <td className="px-6 py-4 whitespace-nowrap">
                     <span
                       className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
-                        user.role === 'admin'
-                          ? 'bg-purple-100 text-purple-800'
-                          : 'bg-green-100 text-green-800'
+                        user.role === "admin"
+                          ? "bg-purple-100 text-purple-800"
+                          : "bg-green-100 text-green-800"
                       }`}
                     >
-                      {user.role || 'user'}
+                      {user.role || "user"}
                     </span>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                    {user.reward != null ? `${user.reward} ₹` : '—'}
+                    {user.reward != null ? `${user.reward} ₹` : "—"}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                     {user.totalPayment != null && user.totalPayment > 0
                       ? `₹${user.totalPayment.toLocaleString()}`
-                      : '—'}
+                      : "—"}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                     {user.createdAt
-                      ? new Date(user.createdAt).toLocaleDateString('en-IN')
-                      : '—'}
+                      ? new Date(user.createdAt).toLocaleDateString("en-IN")
+                      : "—"}
                   </td>
                 </tr>
               ))}
